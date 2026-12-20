@@ -1,0 +1,75 @@
+<section id="about" class="about" aria-labelledby="about-title">
+  <div class="about__container">
+    <div class="about__visual">
+      <figure class="about__portrait">
+        @if (about.portrait.available) {
+          <img
+            [ngSrc]="about.portrait.src"
+            [alt]="about.portrait.alt"
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            fill
+          />
+        } @else {
+          <div class="about__placeholder" aria-hidden="true">
+            <span>{{ portfolio.initials }}</span>
+          </div>
+        }
+      </figure>
+
+      <div class="about__location">
+        <lucide-icon [img]="icons.mapPin" [size]="16" aria-hidden="true" />
+
+        <span>{{ portfolio.location }}</span>
+      </div>
+    </div>
+
+    <div class="about__content">
+      <span class="about__eyebrow">About me</span>
+
+      <h2 id="about-title" class="about__title">
+        Driven by curiosity.
+        <span>Built on engineering.</span>
+      </h2>
+
+      <div class="about__description">
+        @for (paragraph of about.paragraphs; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+      </div>
+
+      <div class="about__education">
+        <div class="about__education-icon">
+          <lucide-icon [img]="icons.graduationCap" [size]="24" aria-hidden="true" />
+        </div>
+
+        <div>
+          <h3>{{ about.education.degree }}</h3>
+          <p>{{ about.education.university }}</p>
+          <span>{{ about.education.period }}</span>
+        </div>
+      </div>
+
+      <dl class="about__highlights">
+        @for (highlight of about.highlights; track highlight.label) {
+          <div class="about__highlight">
+            <dt>{{ highlight.label }}</dt>
+            <dd>{{ highlight.value }}</dd>
+          </div>
+        }
+      </dl>
+
+      <a
+        class="about__resume"
+        [href]="portfolio.links.resume"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <lucide-icon [img]="icons.fileText" [size]="18" aria-hidden="true" />
+
+        View my résumé
+
+        <lucide-icon [img]="icons.arrowUpRight" [size]="17" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</section>

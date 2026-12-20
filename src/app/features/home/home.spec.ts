@@ -40,7 +40,7 @@ describe('Home', () => {
     expect(element.querySelector('app-hero')).not.toBeNull();
   });
 
-  it('should render the selected work section', () => {
-    expect(element.querySelector('app-selected-work')).not.toBeNull();
+  it('should render the about section', () => {
+    expect(element.querySelector('app-about')).not.toBeNull();
   });
 });
