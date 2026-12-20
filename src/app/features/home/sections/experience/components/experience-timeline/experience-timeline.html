@@ -1,0 +1,58 @@
+<ol class="timeline" aria-label="Career timeline">
+  @for (entry of entries(); track entry.id; let i = $index) {
+    <li
+      class="timeline__item"
+      [class.timeline__item--selected]="selectedId() === entry.id"
+      [style.--item-index]="i"
+      animate.enter="timeline-enter"
+    >
+      <span class="timeline__marker" aria-hidden="true"></span>
+
+      <button
+        type="button"
+        class="timeline__button"
+        [attr.aria-pressed]="selectedId() === entry.id"
+        (click)="entrySelected.emit(entry.id)"
+      >
+        <span class="timeline__period">
+          {{ formatPeriod(entry.startedAt, entry.endedAt) }}
+        </span>
+
+        <div class="timeline__content">
+          <div class="timeline__logo">
+            @if (entry.logo && !failedLogos().has(entry.id)) {
+              <img
+                [src]="entry.logo"
+                alt=""
+                width="40"
+                height="40"
+                loading="lazy"
+                (error)="markLogoFailed(entry.id)"
+              />
+            } @else {
+              <lucide-icon
+                [img]="icons[entry.category]"
+                [size]="22"
+                [strokeWidth]="1.5"
+                aria-hidden="true"
+              />
+            }
+          </div>
+
+          <div class="timeline__identity">
+            <strong>{{ entry.organization }}</strong>
+            <span>{{ entry.title }}</span>
+          </div>
+
+          <lucide-icon class="timeline__arrow" [img]="icons.arrow" [size]="18" aria-hidden="true" />
+        </div>
+
+        @if (entry.distinction; as distinction) {
+          <span class="timeline__distinction">
+            {{ distinction }}
+          </span>
+        }
+      </button>
+    </li>
+  }
+</ol>

@@ -1,0 +1,140 @@
+<article class="experience-details">
+  <header class="experience-details__header">
+    <div class="experience-details__organization">
+      <div class="experience-details__logo">
+        @if (entry().logo && !logoFailed()) {
+          <img
+            [src]="entry().logo"
+            alt=""
+            width="64"
+            height="64"
+            loading="lazy"
+            (error)="logoFailed.set(true)"
+          />
+        } @else {
+          <lucide-icon
+            [img]="icons[entry().category]"
+            [size]="32"
+            [strokeWidth]="1.5"
+            aria-hidden="true"
+          />
+        }
+      </div>
+
+      <div class="experience-details__identity">
+        <span class="experience-details__category">
+          {{ categoryLabels[entry().category] }}
+        </span>
+
+        <strong>{{ entry().organization }}</strong>
+      </div>
+
+      @if (entry().websiteUrl; as websiteUrl) {
+        <a
+          class="experience-details__external"
+          [href]="websiteUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="'Visit ' + entry().organization + ' website'"
+        >
+          <lucide-icon [img]="icons.arrowUpRight" [size]="22" aria-hidden="true" />
+        </a>
+      }
+    </div>
+
+    <h3>{{ entry().title }}</h3>
+
+    <div class="experience-details__metadata">
+      <span>
+        <lucide-icon [img]="icons.calendar" [size]="16" aria-hidden="true" />
+        {{ period() }}
+      </span>
+
+      @if (entry().location; as location) {
+        <span>
+          <lucide-icon [img]="icons.location" [size]="16" aria-hidden="true" />
+          {{ location }}
+        </span>
+      }
+    </div>
+
+    @if (entry().distinction; as distinction) {
+      <div class="experience-details__distinction">
+        <lucide-icon [img]="icons.achievement" [size]="20" aria-hidden="true" />
+
+        <strong>{{ distinction }}</strong>
+      </div>
+    }
+  </header>
+
+  <p class="experience-details__description">
+    {{ entry().description }}
+  </p>
+
+  @if (entry().highlights.length > 0) {
+    <div class="experience-details__highlights">
+      <h4>{{ highlightLabels[entry().category] }}</h4>
+
+      <ul>
+        @for (highlight of entry().highlights; track highlight) {
+          <li>
+            <lucide-icon [img]="icons.arrowRight" [size]="16" aria-hidden="true" />
+
+            <span>{{ highlight }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+
+  @if (entry().technologies.length > 0) {
+    <div class="experience-details__technologies">
+      <h4>Technologies &amp; tools</h4>
+
+      <ul>
+        @for (technology of entry().technologies; track technology) {
+          <li>{{ technology }}</li>
+        }
+      </ul>
+    </div>
+  }
+
+  @if (relatedProject(); as project) {
+    <div class="experience-details__related">
+      <h4>Related project</h4>
+
+      <div class="experience-details__project">
+        <lucide-icon [img]="icons.folder" [size]="22" aria-hidden="true" />
+
+        <div>
+          <strong>{{ project.title }}</strong>
+          <span>{{ project.category }}</span>
+        </div>
+
+        @if (project.repositoryUrl; as repositoryUrl) {
+          <a
+            [href]="repositoryUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="'View ' + project.title + ' repository'"
+          >
+            <lucide-icon [img]="icons.arrowUpRight" [size]="18" aria-hidden="true" />
+          </a>
+        }
+      </div>
+    </div>
+  }
+
+  @if (entry().credentialUrl; as credentialUrl) {
+    <a
+      class="experience-details__credential"
+      [href]="credentialUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Verify credential
+
+      <lucide-icon [img]="icons.arrowUpRight" [size]="18" aria-hidden="true" />
+    </a>
+  }
+</article>

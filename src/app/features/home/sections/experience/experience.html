@@ -1,0 +1,49 @@
+<section id="experience" class="experience" aria-labelledby="experience-title">
+  <div class="experience__container">
+    <header class="experience__header">
+      <h2 id="experience-title">My journey<span>.</span></h2>
+
+      <p>
+        Learning through real-world experience, collaboration and the challenges that shaped me as a
+        developer.
+      </p>
+    </header>
+
+    <div class="experience__toolbar">
+      <div class="experience__filters" role="group" aria-label="Filter career entries">
+        @for (category of categories; track category.id) {
+          <button
+            type="button"
+            class="experience__filter"
+            [class.experience__filter--active]="activeCategory() === category.id"
+            [attr.aria-pressed]="activeCategory() === category.id"
+            (click)="selectCategory(category.id)"
+          >
+            {{ category.label }}
+          </button>
+        }
+      </div>
+
+      <span class="experience__count" aria-live="polite">
+        {{ filteredEntries().length }}
+        {{ filteredEntries().length === 1 ? 'entry' : 'entries' }}
+      </span>
+    </div>
+
+    <div class="experience__layout">
+      <app-experience-timeline
+        [entries]="filteredEntries()"
+        [selectedId]="selectedId()"
+        (entrySelected)="selectEntry($event)"
+      />
+
+      <div class="experience__details" aria-live="polite">
+        @if (selectedEntry(); as entry) {
+          @for (item of [entry]; track item.id) {
+            <app-experience-details [entry]="item" animate.enter="experience-details-enter" />
+          }
+        }
+      </div>
+    </div>
+  </div>
+</section>

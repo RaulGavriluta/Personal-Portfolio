@@ -45,4 +45,9 @@ describe('Home', () => {
   it('should render the expertise section', () => {
     expect(element.querySelector('app-expertise')).not.toBeNull();
   });
+  it('should render the experience section', () => {
+    const element: HTMLElement = fixture.nativeElement;
+
+    expect(element.querySelector('app-experience')).not.toBeNull();
+  });
 });
