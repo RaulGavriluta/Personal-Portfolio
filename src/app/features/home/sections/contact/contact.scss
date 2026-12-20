@@ -1,0 +1,245 @@
+@use 'mixins' as mixins;
+
+:host {
+  display: block;
+}
+
+.contact {
+  position: relative;
+
+  padding-block: var(--section-spacing);
+
+  border-top: 1px solid var(--color-border);
+
+  background: radial-gradient(
+    ellipse at bottom right,
+    color-mix(
+      in srgb,
+      var(--color-accent) 6%,
+      transparent
+    ),
+    transparent 55%
+  );
+
+  &__container {
+    @include mixins.container;
+  }
+
+  &__availability {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+
+    margin-bottom: var(--space-6);
+
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-accent);
+  }
+
+  &__status {
+    width: 8px;
+    height: 8px;
+
+    border-radius: var(--radius-full);
+    background: var(--color-accent);
+
+    box-shadow: 0 0 0 5px
+      color-mix(
+        in srgb,
+        var(--color-accent) 12%,
+        transparent
+      );
+  }
+
+  &__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+
+    h2 {
+      font-size: clamp(3rem, 8vw, 8rem);
+      font-weight: var(--weight-medium);
+      line-height: 0.98;
+      letter-spacing: -0.07em;
+
+      span {
+        color: var(--color-accent);
+      }
+    }
+
+    @include mixins.respond-to(lg) {
+      grid-template-columns:
+        minmax(0, 1.5fr)
+        minmax(0, 1fr);
+
+      align-items: end;
+      gap: var(--space-8);
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+
+    p {
+      max-width: 42ch;
+
+      font-size: var(--text-lg);
+      line-height: 1.7;
+      color: var(--color-muted);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  &__primary,
+  &__secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+
+    min-height: 3.5rem;
+    padding: var(--space-3) var(--space-5);
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-full);
+
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+
+    transition:
+      transform var(--duration-normal) var(--ease-out),
+      background-color var(--duration-normal) var(--ease-out),
+      border-color var(--duration-normal) var(--ease-out);
+
+    @include mixins.hover-capable {
+      &:hover {
+        transform: translateY(-3px);
+      }
+    }
+  }
+
+  &__primary {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  &__secondary {
+    border-color: var(--color-border);
+    color: var(--color-foreground);
+
+    @include mixins.hover-capable {
+      &:hover {
+        border-color: var(--color-border-strong);
+        background: var(--color-surface);
+      }
+    }
+  }
+
+  &__email {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+
+    span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    button {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+
+      width: 2.75rem;
+      height: 2.75rem;
+
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+
+      background: transparent;
+      color: var(--color-muted);
+
+      &:hover {
+        color: var(--color-accent);
+        border-color: var(--color-accent);
+      }
+    }
+  }
+
+  &__feedback {
+    min-height: 1.25rem;
+
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+  }
+
+  &__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+
+    margin-top: var(--space-8);
+    padding-top: var(--space-5);
+
+    border-top: 1px solid var(--color-border);
+  }
+
+  &__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+
+      min-height: 2.75rem;
+
+      font-size: var(--text-sm);
+      text-decoration: none;
+      color: var(--color-foreground);
+
+      &:hover {
+        color: var(--color-accent);
+      }
+    }
+  }
+
+  &__location {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+}
+
+@include mixins.reduced-motion {
+  .contact__primary,
+  .contact__secondary {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}

@@ -1,0 +1,160 @@
+<section
+  id="contact"
+  class="contact"
+  aria-labelledby="contact-title"
+>
+  <div class="contact__container">
+    @if (portfolio.availability.isAvailable) {
+      <div class="contact__availability">
+        <span
+          class="contact__status"
+          aria-hidden="true"
+        ></span>
+
+        {{ portfolio.availability.label }}
+      </div>
+    }
+
+    <div class="contact__main">
+      <h2 id="contact-title">
+        Let's build<br />
+        something<br />
+        <span>meaningful.</span>
+      </h2>
+
+      <div class="contact__content">
+        <p>
+          Interested in software engineering opportunities,
+          collaborative projects and solving challenging
+          technical problems.
+        </p>
+
+        <div class="contact__actions">
+          @if (portfolio.links.email) {
+            <a
+              class="contact__primary"
+              [href]="'mailto:' + portfolio.links.email"
+            >
+              Get in touch
+
+              <lucide-icon
+                [img]="icons.arrow"
+                [size]="22"
+                aria-hidden="true"
+              />
+            </a>
+          }
+
+          <a
+            class="contact__secondary"
+            [href]="portfolio.links.resume"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <lucide-icon
+              [img]="icons.resume"
+              [size]="18"
+              aria-hidden="true"
+            />
+
+            View résumé
+          </a>
+        </div>
+
+        @if (portfolio.links.email) {
+          <div class="contact__email">
+            <span>{{ portfolio.links.email }}</span>
+
+            <button
+              type="button"
+              aria-label="Copy email address"
+              (click)="copyEmail()"
+            >
+              <lucide-icon
+                [img]="
+                  copyStatus() === 'copied'
+                    ? icons.check
+                    : icons.copy
+                "
+                [size]="18"
+                aria-hidden="true"
+              />
+            </button>
+          </div>
+
+          <span
+            class="contact__feedback"
+            aria-live="polite"
+          >
+            @switch (copyStatus()) {
+              @case ('copied') {
+                Email copied to clipboard.
+              }
+              @case ('error') {
+                Unable to copy email.
+              }
+            }
+          </span>
+        }
+      </div>
+    </div>
+
+    <div class="contact__bottom">
+      <div class="contact__socials">
+        @if (portfolio.links.github) {
+          <a
+            [href]="portfolio.links.github"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <lucide-icon
+              [img]="icons.github"
+              [size]="20"
+              aria-hidden="true"
+            />
+
+            GitHub
+
+            <lucide-icon
+              [img]="icons.arrow"
+              [size]="14"
+              aria-hidden="true"
+            />
+          </a>
+        }
+
+        @if (portfolio.links.linkedin) {
+          <a
+            [href]="portfolio.links.linkedin"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <lucide-icon
+              [img]="icons.linkedin"
+              [size]="20"
+              aria-hidden="true"
+            />
+
+            LinkedIn
+
+            <lucide-icon
+              [img]="icons.arrow"
+              [size]="14"
+              aria-hidden="true"
+            />
+          </a>
+        }
+      </div>
+
+      <div class="contact__location">
+        <lucide-icon
+          [img]="icons.location"
+          [size]="18"
+          aria-hidden="true"
+        />
+
+        {{ portfolio.location }}
+      </div>
+    </div>
+  </div>
+</section>
