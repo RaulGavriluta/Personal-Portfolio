@@ -1,0 +1,61 @@
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <div class="hero__container">
+    <div class="hero__visual" aria-hidden="true">
+      <om-flickering-grid
+        [squareSize]="4"
+        [gridGap]="7"
+        [flickerChance]="0.15"
+        [color]="'#82965f'"
+        [maxOpacity]="0.35"
+      />
+    </div>
+
+    <div class="hero__content">
+      <div class="hero__eyebrow">
+        <span class="hero__indicator" aria-hidden="true"></span>
+        <span>{{ portfolio.name }}</span>
+        <span aria-hidden="true">/</span>
+        <span>IT Student</span>
+      </div>
+
+      <h1 id="hero-title" class="hero__title">
+        <span>Building software.</span>
+        <span>Solving problems<span class="hero__period">.</span></span>
+      </h1>
+
+      <p class="hero__description">
+        Software engineering student focused on building reliable applications and exploring data
+        engineering and artificial intelligence.
+      </p>
+
+      <div class="hero__actions">
+        <a class="hero__primary-action" routerLink="/" fragment="work">
+          Explore my work
+
+          <lucide-icon [img]="icons.arrowUpRight" [size]="18" aria-hidden="true" />
+        </a>
+
+        <a
+          class="hero__social-action"
+          [href]="portfolio.links.github"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <lucide-icon [img]="icons.github" [size]="19" aria-hidden="true" />
+
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__footer">
+      <span>{{ portfolio.location }}</span>
+
+      <a class="hero__scroll-link" routerLink="/" fragment="work">
+        Discover my work
+
+        <lucide-icon [img]="icons.arrowDown" [size]="16" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</section>

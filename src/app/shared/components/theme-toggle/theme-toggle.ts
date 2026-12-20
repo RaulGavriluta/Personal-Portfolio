@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-
 import { LucideAngularModule, Monitor, Moon, Sun } from 'lucide-angular';
 
 import { ThemeService } from '../../../core/theme/theme.service';
