@@ -8,3 +8,25 @@ main {
   flex: 1;
   min-width: 0;
 }
+
+.skip-link {
+  position: fixed;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: var(--z-overlay);
+
+  padding: var(--space-3) var(--space-5);
+
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+  border-radius: var(--radius-md);
+
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: translateY(0);
+  }
+}

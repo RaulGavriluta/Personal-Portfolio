@@ -1,5 +1,111 @@
 <header class="header">
-  <span>Raul Gavriluță</span>
+  <div class="header__container">
+    <a
+      class="header__brand"
+      routerLink="/"
+      fragment="top"
+      aria-label="Raul Gavriluță — Home"
+      (click)="closeMenu()"
+    >
+      {{ portfolio.initials }}
+    </a>
 
-  <app-theme-toggle />
+    <nav class="header__navigation" aria-label="Main navigation">
+      @for (item of navigationItems; track item.fragment) {
+        <a class="header__nav-link" routerLink="/" [fragment]="item.fragment">
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <div class="header__actions">
+      <app-theme-toggle />
+
+      <a
+        class="header__resume"
+        [href]="portfolio.links.resume"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Résumé
+
+        <lucide-icon [img]="icons.arrowUpRight" [size]="16" aria-hidden="true" />
+      </a>
+    </div>
+
+    <button
+      #menuButton
+      class="header__menu-button"
+      type="button"
+      aria-controls="mobile-navigation"
+      [attr.aria-expanded]="isMenuOpen()"
+      [attr.aria-label]="isMenuOpen() ? 'Close menu' : 'Open menu'"
+      (click)="toggleMenu()"
+    >
+      <lucide-icon
+        [img]="isMenuOpen() ? icons.close : icons.menu"
+        [size]="26"
+        [strokeWidth]="1.5"
+        aria-hidden="true"
+      />
+    </button>
+  </div>
+
+  <div id="mobile-navigation" class="mobile-menu" [hidden]="!isMenuOpen()">
+    <nav class="mobile-menu__navigation" aria-label="Mobile navigation">
+      @for (item of navigationItems; track item.fragment; let i = $index) {
+        <a
+          class="mobile-menu__link"
+          routerLink="/"
+          [fragment]="item.fragment"
+          (click)="closeMenu(true)"
+        >
+          <span class="mobile-menu__index"> 0{{ i + 1 }} </span>
+
+          <span>{{ item.label }}</span>
+
+          <lucide-icon [img]="icons.arrowUpRight" [size]="24" aria-hidden="true" />
+        </a>
+      }
+
+      <a
+        class="mobile-menu__link"
+        [href]="portfolio.links.resume"
+        target="_blank"
+        rel="noopener noreferrer"
+        (click)="closeMenu(true)"
+      >
+        <span class="mobile-menu__index">04</span>
+        <span>Résumé</span>
+
+        <lucide-icon [img]="icons.arrowUpRight" [size]="24" aria-hidden="true" />
+      </a>
+    </nav>
+
+    <div class="mobile-menu__footer">
+      <app-theme-toggle />
+
+      <div class="mobile-menu__socials">
+        <a
+          [href]="portfolio.links.github"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub profile"
+        >
+          <lucide-icon [img]="icons.github" [size]="22" />
+        </a>
+
+        @if (portfolio.links.linkedin) {
+          <a
+            [href]="portfolio.links.linkedin"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile"
+          >
+            <lucide-icon [img]="icons.linkedin" [size]="22" />
+          </a>
+        }
+      </div>
+    </div>
+  </div>
 </header>
