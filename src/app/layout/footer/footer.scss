@@ -1,0 +1,110 @@
+@use 'mixins' as mixins;
+
+:host {
+  display: block;
+}
+
+.footer {
+  padding-block: var(--space-5);
+
+  border-top: 1px solid var(--color-border);
+  background: var(--color-background);
+
+  &__container {
+    @include mixins.container;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  &__identity {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  &__brand {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: var(--weight-medium);
+    line-height: 1;
+    letter-spacing: -0.07em;
+    color: var(--color-foreground);
+  }
+
+  &__copyright {
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+  }
+
+  &__back-to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+
+    padding: 0;
+    border: 0;
+
+    background: transparent;
+    color: var(--color-muted);
+
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+
+    transition: color var(--duration-fast) var(--ease-out);
+
+    @include mixins.hover-capable {
+      &:hover {
+        color: var(--color-foreground);
+
+        .footer__arrow {
+          border-color: var(--color-accent);
+          background: var(--color-accent);
+          color: var(--color-on-accent);
+
+          lucide-icon {
+            transform: translateY(-3px);
+          }
+        }
+      }
+    }
+  }
+
+  &__arrow {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 3rem;
+    height: 3rem;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+
+    color: var(--color-foreground);
+
+    transition:
+      background-color var(--duration-normal) var(--ease-out),
+      border-color var(--duration-normal) var(--ease-out),
+      color var(--duration-normal) var(--ease-out);
+
+    lucide-icon {
+      transition: transform var(--duration-normal) var(--ease-out);
+    }
+  }
+}
+
+@include mixins.reduced-motion {
+  .footer__back-to-top,
+  .footer__arrow,
+  .footer__arrow lucide-icon {
+    transition: none;
+  }
+
+  .footer__back-to-top:hover .footer__arrow lucide-icon {
+    transform: none;
+  }
+}

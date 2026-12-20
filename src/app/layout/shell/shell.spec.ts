@@ -23,4 +23,11 @@ describe('Shell', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+  it('should render the global footer', () => {
+  const element: HTMLElement = fixture.nativeElement;
+
+  expect(
+    element.querySelector('app-footer'),
+  ).not.toBeNull();
+});
 });
