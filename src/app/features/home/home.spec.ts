@@ -6,7 +6,6 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { Home } from './home';
 import { Hero } from './sections/hero/hero';
 import { FlickeringGridMock } from '../../../testing/mocks/flickering-grid.mock';
-
 describe('Home', () => {
   let fixture: ComponentFixture<Home>;
   let element: HTMLElement;
@@ -42,5 +41,8 @@ describe('Home', () => {
 
   it('should render the about section', () => {
     expect(element.querySelector('app-about')).not.toBeNull();
+  });
+  it('should render the expertise section', () => {
+    expect(element.querySelector('app-expertise')).not.toBeNull();
   });
 });

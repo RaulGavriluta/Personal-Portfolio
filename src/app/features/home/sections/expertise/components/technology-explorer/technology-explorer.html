@@ -1,0 +1,43 @@
+<div class="explorer">
+  <div class="explorer__toolbar">
+    <div class="explorer__filters" role="group" aria-label="Filter technologies">
+      @for (category of categories; track category.id) {
+        <button
+          type="button"
+          class="explorer__filter"
+          [class.explorer__filter--active]="activeFilter() === category.id"
+          [attr.aria-pressed]="activeFilter() === category.id"
+          (click)="selectFilter(category.id)"
+        >
+          {{ category.label }}
+        </button>
+      }
+    </div>
+
+    <span class="explorer__count" aria-live="polite">
+      {{ filteredTechnologies().length }} technologies
+    </span>
+  </div>
+
+  <div class="explorer__layout">
+    <div class="explorer__grid">
+      @for (technology of filteredTechnologies(); track technology.id; let i = $index) {
+        <app-technology-card
+          [technology]="technology"
+          [selected]="selectedId() === technology.id"
+          [style.--animation-index]="i"
+          (technologySelected)="selectTechnology($event)"
+          animate.enter="technology-enter"
+        />
+      }
+    </div>
+
+    <div class="explorer__details" aria-live="polite">
+      @if (selectedTechnology(); as technology) {
+        @for (item of [technology]; track item.id) {
+          <app-technology-details [technology]="item" animate.enter="details-enter" />
+        }
+      }
+    </div>
+  </div>
+</div>

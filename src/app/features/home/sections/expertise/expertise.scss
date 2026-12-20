@@ -1,0 +1,44 @@
+@use 'mixins' as mixins;
+
+:host {
+  display: block;
+}
+
+.expertise {
+  padding-block: clamp(3rem, 6vw, 6rem);
+  border-top: 1px solid var(--color-border);
+
+  &__container {
+    @include mixins.container;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+
+    margin-bottom: var(--space-7);
+
+    h2 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: var(--weight-medium);
+      letter-spacing: -0.06em;
+
+      span {
+        color: var(--color-accent);
+      }
+    }
+
+    p {
+      max-width: 42ch;
+      line-height: var(--leading-normal);
+      color: var(--color-muted);
+    }
+
+    @include mixins.respond-to(lg) {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+  }
+}

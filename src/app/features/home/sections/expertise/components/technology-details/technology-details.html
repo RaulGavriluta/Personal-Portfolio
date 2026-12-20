@@ -1,0 +1,54 @@
+<article class="technology-details">
+  <header class="technology-details__header">
+    <div class="technology-details__logo">
+      <i [class]="technology().icon" aria-hidden="true"></i>
+    </div>
+
+    <span class="technology-details__category">
+      {{ categoryLabel() }}
+    </span>
+
+    <h3>{{ technology().name }}</h3>
+  </header>
+
+  @if (startedLabel(); as started) {
+    <div class="technology-details__experience">
+      <lucide-icon [img]="icons.calendar" [size]="20" aria-hidden="true" />
+
+      <div>
+        <span>Using since</span>
+        <strong>{{ started }}</strong>
+      </div>
+    </div>
+  }
+
+  @if (projects().length > 0) {
+    <div class="technology-details__projects">
+      <h4>Applied in</h4>
+
+      <ul>
+        @for (project of projects(); track project.id) {
+          <li>
+            <lucide-icon [img]="icons.folder" [size]="18" aria-hidden="true" />
+
+            <div class="technology-details__project-info">
+              <strong>{{ project.title }}</strong>
+              <span>{{ project.category }}</span>
+            </div>
+
+            @if (project.repositoryUrl; as repositoryUrl) {
+              <a
+                [href]="repositoryUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.aria-label]="'View ' + project.title + ' repository'"
+              >
+                <lucide-icon [img]="icons.arrowUpRight" [size]="17" aria-hidden="true" />
+              </a>
+            }
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</article>
