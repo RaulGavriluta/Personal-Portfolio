@@ -1,8 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { NgxFlickeringGridComponent } from '@omnedia/ngx-flickering-grid';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { Hero } from './hero';
+import { FlickeringGridMock } from '../../../../../testing/mocks/flickering-grid.mock';
 
 describe('Hero', () => {
   let fixture: ComponentFixture<Hero>;
@@ -12,7 +14,16 @@ describe('Hero', () => {
     await TestBed.configureTestingModule({
       imports: [Hero],
       providers: [provideRouter([])],
-    }).compileComponents();
+    })
+      .overrideComponent(Hero, {
+        remove: {
+          imports: [NgxFlickeringGridComponent],
+        },
+        add: {
+          imports: [FlickeringGridMock],
+        },
+      })
+      .compileComponents();
 
     fixture = TestBed.createComponent(Hero);
     element = fixture.nativeElement;
@@ -28,7 +39,6 @@ describe('Hero', () => {
     const heading = element.querySelector('h1');
 
     expect(heading?.textContent).toContain('Building software.');
-
     expect(heading?.textContent).toContain('Solving problems');
   });
 
@@ -39,20 +49,22 @@ describe('Hero', () => {
   });
 
   it('should provide a link to selected work', () => {
-    const link = element.querySelector('.hero__primary-action');
+    const link = element.querySelector<HTMLAnchorElement>('.hero__primary-action');
 
-    expect(link?.getAttribute('href')).toBe('/#work');
+    expect(link).not.toBeNull();
+    expect(link?.getAttribute('href')).toContain('#work');
   });
 
   it('should provide a GitHub profile link', () => {
-    const link = element.querySelector('.hero__social-action');
+    const link = element.querySelector<HTMLAnchorElement>('.hero__social-action');
 
     expect(link?.getAttribute('href')).toBe('https://github.com/RaulGavriluta');
   });
 
   it('should hide decorative artwork from assistive technology', () => {
-    const artwork = element.querySelector('.hero__visual');
+    const visual = element.querySelector('.hero__visual');
 
-    expect(artwork?.getAttribute('aria-hidden')).toBe('true');
+    expect(visual?.getAttribute('aria-hidden')).toBe('true');
+    expect(visual?.querySelector('om-flickering-grid')).not.toBeNull();
   });
 });

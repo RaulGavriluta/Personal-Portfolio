@@ -1,0 +1,25 @@
+<section id="work" class="selected-work" aria-labelledby="work-title">
+  <div class="selected-work__container">
+    <header class="selected-work__header">
+      <h2 id="work-title">Selected work<span>.</span></h2>
+
+      <p>A selection of projects across software engineering, data and artificial intelligence.</p>
+    </header>
+
+    <div class="selected-work__grid">
+      @for (project of projects; track project.id) {
+        <app-project-card [project]="project" [class.selected-work__featured]="project.featured" />
+      }
+    </div>
+
+    <div class="selected-work__footer">
+      <a [href]="githubUrl" target="_blank" rel="noopener noreferrer" class="selected-work__github">
+        <lucide-icon [img]="icons.github" [size]="20" aria-hidden="true" />
+
+        Explore more on GitHub
+
+        <lucide-icon [img]="icons.arrowUpRight" [size]="17" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</section>

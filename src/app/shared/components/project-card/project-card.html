@@ -1,0 +1,58 @@
+<article class="project-card" [class.project-card--featured]="project().featured">
+  <div class="project-card__media">
+    @if (project().image; as image) {
+      <img [ngSrc]="image.src" [alt]="image.alt" fill />
+    } @else {
+      <div class="project-card__placeholder" aria-hidden="true">
+        <span>{{ project().title }}</span>
+      </div>
+    }
+  </div>
+
+  <div class="project-card__body">
+    <div class="project-card__metadata">
+      <span>{{ project().category }}</span>
+      <span>{{ project().year }}</span>
+    </div>
+
+    <h3 class="project-card__title">
+      {{ project().title }}
+    </h3>
+
+    <p class="project-card__description">
+      {{ project().description }}
+    </p>
+
+    @if (project().achievement; as achievement) {
+      <p class="project-card__achievement">
+        {{ achievement }}
+      </p>
+    }
+
+    <ul class="project-card__technologies" aria-label="Technologies used">
+      @for (technology of project().technologies; track technology) {
+        <li>{{ technology }}</li>
+      }
+    </ul>
+
+    @if (project().repositoryUrl || project().demoUrl) {
+      <div class="project-card__actions">
+        @if (project().repositoryUrl; as repository) {
+          <a [href]="repository" target="_blank" rel="noopener noreferrer">
+            <lucide-icon [img]="icons.github" [size]="17" aria-hidden="true" />
+
+            Source code
+          </a>
+        }
+
+        @if (project().demoUrl; as demo) {
+          <a [href]="demo" target="_blank" rel="noopener noreferrer">
+            Live demo
+
+            <lucide-icon [img]="icons.arrowUpRight" [size]="17" aria-hidden="true" />
+          </a>
+        }
+      </div>
+    }
+  </div>
+</article>
