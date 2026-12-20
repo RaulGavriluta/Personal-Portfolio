@@ -1,0 +1,142 @@
+<div class="project-details">
+  <div class="project-details__container">
+    <a class="project-details__back" routerLink="/" fragment="work">
+      <lucide-icon [img]="icons.back" [size]="18" aria-hidden="true" />
+
+      All projects
+    </a>
+
+    @if (project(); as currentProject) {
+      <header class="project-details__header">
+        <div class="project-details__eyebrow">
+          <span>{{ currentProject.category }}</span>
+          <span>{{ currentProject.year }}</span>
+        </div>
+
+        <h1>{{ currentProject.title }}<span>.</span></h1>
+
+        <p class="project-details__description">
+          {{ currentProject.description }}
+        </p>
+
+        <ul class="project-details__technologies">
+          @for (technology of currentProject.technologies; track technology) {
+            <li>{{ technology }}</li>
+          }
+        </ul>
+
+        <div class="project-details__actions">
+          @if (currentProject.repositoryUrl) {
+            <a
+              class="project-details__action"
+              [href]="currentProject.repositoryUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <lucide-icon [img]="icons.github" [size]="20" aria-hidden="true" />
+
+              View repository
+
+              <lucide-icon [img]="icons.external" [size]="16" aria-hidden="true" />
+            </a>
+          }
+
+          @if (currentProject.demoUrl) {
+            <a
+              class="project-details__action project-details__action--primary"
+              [href]="currentProject.demoUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Live demo
+
+              <lucide-icon [img]="icons.external" [size]="18" aria-hidden="true" />
+            </a>
+          }
+        </div>
+      </header>
+
+      @for (item of [currentProject]; track item.id) {
+        <app-project-gallery [images]="item.gallery ?? []" [projectTitle]="item.title" />
+      }
+
+      <dl class="project-details__metadata">
+        @if (currentProject.role) {
+          <div>
+            <dt>Role</dt>
+            <dd>{{ currentProject.role }}</dd>
+          </div>
+        }
+
+        @if (currentProject.projectType) {
+          <div>
+            <dt>Project type</dt>
+            <dd>{{ currentProject.projectType }}</dd>
+          </div>
+        }
+
+        <div>
+          <dt>Status</dt>
+          <dd class="project-details__status">
+            {{ currentProject.status === 'completed' ? 'Completed' : 'In development' }}
+          </dd>
+        </div>
+      </dl>
+
+      <div class="project-details__content">
+        <section class="project-details__overview" aria-labelledby="overview-title">
+          <h2 id="overview-title">About the project.</h2>
+
+          <p>
+            {{ currentProject.overview ?? currentProject.description }}
+          </p>
+
+          @if (currentProject.achievement) {
+            <div class="project-details__achievement">
+              <lucide-icon [img]="icons.trophy" [size]="22" aria-hidden="true" />
+
+              {{ currentProject.achievement }}
+            </div>
+          }
+        </section>
+
+        @if (currentProject.features?.length) {
+          <section class="project-details__features" aria-labelledby="features-title">
+            <h2 id="features-title">
+              {{ currentProject.status === 'completed' ? 'Key features.' : 'Project scope.' }}
+            </h2>
+
+            <ul>
+              @for (feature of currentProject.features; track feature) {
+                <li>
+                  <lucide-icon [img]="icons.check" [size]="18" aria-hidden="true" />
+
+                  <span>{{ feature }}</span>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+      </div>
+
+      @if (nextProject(); as next) {
+        <a class="project-details__next" [routerLink]="['/projects', next.id]">
+          <div>
+            <span>Next project</span>
+            <h2>{{ next.title }}</h2>
+          </div>
+
+          <lucide-icon [img]="icons.next" [size]="32" aria-hidden="true" />
+        </a>
+      }
+    } @else {
+      <div class="project-details__not-found">
+        <h1>Project not found.</h1>
+
+        <p>The requested project could not be found.</p>
+
+        <a routerLink="/" fragment="work"> Return to projects </a>
+      </div>
+    }
+  </div>
+</div>

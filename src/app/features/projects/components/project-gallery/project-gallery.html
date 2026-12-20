@@ -1,0 +1,113 @@
+<section
+  class="gallery"
+  aria-label="Project screenshots"
+  tabindex="0"
+  (keydown)="handleKeyboard($event)"
+>
+  @if (currentImage(); as image) {
+    <div
+      class="gallery__preview"
+      (touchstart)="handleTouchStart($event)"
+      (touchend)="handleTouchEnd($event)"
+      (touchcancel)="handleTouchCancel()"
+    >
+      @for (item of [image]; track item.src) {
+        <img
+          [ngSrc]="item.src"
+          [alt]="item.alt"
+          fill
+          priority
+          animate.enter="gallery-image-enter"
+        />
+      }
+
+      <button
+        type="button"
+        class="gallery__expand"
+        aria-label="Expand screenshot"
+        (click)="openViewer()"
+      >
+        <lucide-icon [img]="icons.expand" [size]="20" aria-hidden="true" />
+      </button>
+    </div>
+
+    <div class="gallery__controls">
+      <p class="gallery__caption" aria-live="polite">
+        {{ image.caption ?? image.alt }}
+      </p>
+
+      @if (hasMultipleImages()) {
+        <div class="gallery__navigation">
+          <button type="button" aria-label="Previous screenshot" (click)="previousImage()">
+            <lucide-icon [img]="icons.previous" [size]="20" aria-hidden="true" />
+          </button>
+
+          <span> {{ activeIndex() + 1 }} / {{ images().length }} </span>
+
+          <button type="button" aria-label="Next screenshot" (click)="nextImage()">
+            <lucide-icon [img]="icons.next" [size]="20" aria-hidden="true" />
+          </button>
+        </div>
+      }
+    </div>
+
+    @if (hasMultipleImages()) {
+      <div class="gallery__thumbnails">
+        @for (thumbnail of images(); track thumbnail.src; let i = $index) {
+          <button
+            type="button"
+            class="gallery__thumbnail"
+            [class.gallery__thumbnail--active]="activeIndex() === i"
+            [attr.aria-pressed]="activeIndex() === i"
+            [attr.aria-label]="'Show screenshot: ' + thumbnail.alt"
+            (click)="selectImage(i)"
+          >
+            <img [ngSrc]="thumbnail.src" alt="" fill />
+          </button>
+        }
+      </div>
+    }
+  } @else {
+    <div class="gallery__placeholder">
+      <lucide-icon [img]="icons.image" [size]="32" aria-hidden="true" />
+
+      <h2>{{ projectTitle() }}</h2>
+
+      <p>Project screenshots coming soon.</p>
+    </div>
+  }
+
+  <dialog #imageDialog class="gallery__dialog" aria-label="Expanded project screenshot">
+    @if (currentImage(); as image) {
+      <div class="gallery__viewer" tabindex="-1" (keydown)="handleKeyboard($event)">
+        <div class="gallery__viewer-header">
+          <span>{{ projectTitle() }}</span>
+
+          <button type="button" aria-label="Close screenshot viewer" (click)="closeViewer()">
+            <lucide-icon [img]="icons.close" [size]="24" aria-hidden="true" />
+          </button>
+        </div>
+
+        <img [ngSrc]="image.src" [alt]="image.alt" [width]="image.width" [height]="image.height" />
+
+        <div class="gallery__viewer-footer">
+          @if (hasMultipleImages()) {
+            <button type="button" aria-label="Previous screenshot" (click)="previousImage()">
+              <lucide-icon [img]="icons.previous" [size]="24" aria-hidden="true" />
+            </button>
+          }
+
+          <p aria-live="polite">
+            {{ activeIndex() + 1 }} / {{ images().length }} — {{ image.caption ?? image.alt }}
+          </p>
+
+          @if (hasMultipleImages()) {
+            <button type="button" aria-label="Next screenshot" (click)="nextImage()">
+              <lucide-icon [img]="icons.next" [size]="24" aria-hidden="true" />
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </dialog>
+</section>

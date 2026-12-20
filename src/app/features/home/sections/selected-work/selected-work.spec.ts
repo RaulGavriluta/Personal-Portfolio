@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { beforeEach, describe, expect, it } from 'vitest';
-
+import { provideRouter } from '@angular/router';
 import { SelectedWork } from './selected-work';
 import { PROJECTS } from '../../../projects/data/projects.data';
 
@@ -11,6 +11,7 @@ describe('SelectedWork', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [SelectedWork],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(SelectedWork);

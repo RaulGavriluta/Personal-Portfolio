@@ -1,16 +1,6 @@
-import {
-  ComponentFixture,
-  TestBed,
-} from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import {
-  afterEach,
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi,
-} from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Footer } from './footer';
 import { PORTFOLIO_CONFIG } from '../../core/config/portfolio.config';
@@ -46,35 +36,23 @@ describe('Footer', () => {
   it('should display the configured brand', () => {
     const brand = element.querySelector('.footer__brand');
 
-    expect(brand?.textContent?.trim()).toBe(
-      PORTFOLIO_CONFIG.initials,
-    );
+    expect(brand?.textContent?.trim()).toBe(PORTFOLIO_CONFIG.initials);
   });
 
   it('should display the configured name', () => {
-    const copyright = element.querySelector(
-      '.footer__copyright',
-    );
+    const copyright = element.querySelector('.footer__copyright');
 
-    expect(copyright?.textContent).toContain(
-      PORTFOLIO_CONFIG.name,
-    );
+    expect(copyright?.textContent).toContain(PORTFOLIO_CONFIG.name);
   });
 
   it('should display the current year', () => {
-    const copyright = element.querySelector(
-      '.footer__copyright',
-    );
+    const copyright = element.querySelector('.footer__copyright');
 
-    expect(copyright?.textContent).toContain(
-      String(new Date().getFullYear()),
-    );
+    expect(copyright?.textContent).toContain(String(new Date().getFullYear()));
   });
 
   it('should scroll smoothly to the top', () => {
-    const scrollSpy = vi
-      .spyOn(window, 'scrollTo')
-      .mockImplementation(() => undefined);
+    const scrollSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
 
     vi.stubGlobal(
       'matchMedia',
@@ -83,9 +61,7 @@ describe('Footer', () => {
       }),
     );
 
-    const button = element.querySelector<HTMLButtonElement>(
-      '.footer__back-to-top',
-    );
+    const button = element.querySelector<HTMLButtonElement>('.footer__back-to-top');
 
     expect(button).not.toBeNull();
 
@@ -98,9 +74,7 @@ describe('Footer', () => {
   });
 
   it('should respect reduced motion preferences', () => {
-    const scrollSpy = vi
-      .spyOn(window, 'scrollTo')
-      .mockImplementation(() => undefined);
+    const scrollSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
 
     vi.stubGlobal(
       'matchMedia',
@@ -109,9 +83,7 @@ describe('Footer', () => {
       }),
     );
 
-    const button = element.querySelector<HTMLButtonElement>(
-      '.footer__back-to-top',
-    );
+    const button = element.querySelector<HTMLButtonElement>('.footer__back-to-top');
 
     expect(button).not.toBeNull();
 

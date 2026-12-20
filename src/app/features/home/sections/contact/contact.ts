@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  inject,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 
 import {
   ArrowUpRight,
@@ -34,9 +28,7 @@ export class Contact {
 
   protected readonly portfolio = PORTFOLIO_CONFIG;
 
-  protected readonly copyStatus = signal<
-    'idle' | 'copied' | 'error'
-  >('idle');
+  protected readonly copyStatus = signal<'idle' | 'copied' | 'error'>('idle');
 
   protected readonly icons = {
     arrow: ArrowUpRight,

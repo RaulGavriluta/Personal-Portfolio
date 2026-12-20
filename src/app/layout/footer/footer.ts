@@ -1,14 +1,6 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  DOCUMENT,
-  inject,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, DOCUMENT, inject } from '@angular/core';
 
-import {
-  ArrowUp,
-  LucideAngularModule,
-} from 'lucide-angular';
+import { ArrowUp, LucideAngularModule } from 'lucide-angular';
 
 import { PORTFOLIO_CONFIG } from '../../core/config/portfolio.config';
 
@@ -36,9 +28,7 @@ export class Footer {
       return;
     }
 
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     window.scrollTo({
       top: 0,

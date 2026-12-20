@@ -11,7 +11,7 @@ export const PORTFOLIO_CONFIG = {
     resume: '/documents/resume.pdf',
   },
   availability: {
-  isAvailable: true,
-  label: 'Open to opportunities',
-},
+    isAvailable: true,
+    label: 'Open to opportunities',
+  },
 } as const;

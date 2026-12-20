@@ -13,11 +13,7 @@
 
   background: radial-gradient(
     ellipse at bottom right,
-    color-mix(
-      in srgb,
-      var(--color-accent) 6%,
-      transparent
-    ),
+    color-mix(in srgb, var(--color-accent) 6%, transparent),
     transparent 55%
   );
 
@@ -46,12 +42,7 @@
     border-radius: var(--radius-full);
     background: var(--color-accent);
 
-    box-shadow: 0 0 0 5px
-      color-mix(
-        in srgb,
-        var(--color-accent) 12%,
-        transparent
-      );
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-accent) 12%, transparent);
   }
 
   &__main {

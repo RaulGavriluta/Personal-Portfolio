@@ -5,24 +5,14 @@
         {{ portfolio.initials }}
       </span>
 
-      <span class="footer__copyright">
-        &copy; {{ currentYear }} {{ portfolio.name }}
-      </span>
+      <span class="footer__copyright"> &copy; {{ currentYear }} {{ portfolio.name }} </span>
     </div>
 
-    <button
-      type="button"
-      class="footer__back-to-top"
-      (click)="scrollToTop()"
-    >
+    <button type="button" class="footer__back-to-top" (click)="scrollToTop()">
       <span>Back to top</span>
 
       <span class="footer__arrow">
-        <lucide-icon
-          [img]="icons.arrowUp"
-          [size]="20"
-          aria-hidden="true"
-        />
+        <lucide-icon [img]="icons.arrowUp" [size]="20" aria-hidden="true" />
       </span>
     </button>
   </div>
