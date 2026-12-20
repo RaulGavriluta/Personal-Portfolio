@@ -1,0 +1,69 @@
+:root {
+  // Font families
+  --font-display: 'Space Grotesk Variable', sans-serif;
+  --font-body: 'Inter Variable', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  // Font sizes
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+
+  --font-size-heading-sm: clamp(1.5rem, 3vw, 2.5rem);
+  --font-size-heading-md: clamp(2rem, 5vw, 4rem);
+  --font-size-heading-lg: clamp(2.5rem, 6vw, 6rem);
+  --font-size-display: clamp(3rem, 9vw, 9rem);
+
+  // Font weights
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  // Line heights
+  --leading-tight: 1.05;
+  --leading-snug: 1.25;
+  --leading-normal: 1.6;
+
+  // Spacing
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  // Layout
+  --layout-max-width: 100rem;
+  --layout-gutter: clamp(1.25rem, 4vw, 5rem);
+  --section-spacing: clamp(4rem, 10vw, 10rem);
+  --header-height: clamp(4rem, 6vw, 5rem);
+  --content-max-width: 65ch;
+
+  // Border radius
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-full: 9999px;
+
+  // Motion
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 600ms;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  // Stacking order
+  --z-header: 100;
+  --z-overlay: 200;
+  --z-dialog: 300;
+  --z-transition: 400;
+}

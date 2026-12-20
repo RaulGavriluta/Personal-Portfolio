@@ -1,0 +1,59 @@
+@mixin light-theme {
+  color-scheme: light;
+
+  --color-background: #f5f4ef;
+  --color-surface: #eae9e3;
+  --color-surface-elevated: #ffffff;
+
+  --color-foreground: #191a18;
+  --color-muted: #666861;
+  --color-accent: #536c39;
+  --color-on-accent: #ffffff;
+
+  --color-border: #d8d9d2;
+  --color-border-strong: #898c83;
+
+  --color-selection: #536c39;
+  --color-on-selection: #ffffff;
+
+  --color-overlay: rgb(25 26 24 / 40%);
+}
+
+@mixin dark-theme {
+  color-scheme: dark;
+
+  --color-background: #111211;
+  --color-surface: #1b1d1a;
+  --color-surface-elevated: #242623;
+
+  --color-foreground: #f5f4ef;
+  --color-muted: #a1a39d;
+  --color-accent: #c9d8a5;
+  --color-on-accent: #111211;
+
+  --color-border: #30332e;
+  --color-border-strong: #777b72;
+
+  --color-selection: #c9d8a5;
+  --color-on-selection: #111211;
+
+  --color-overlay: rgb(0 0 0 / 60%);
+}
+
+:root {
+  @include light-theme;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include dark-theme;
+  }
+}
+
+:root[data-theme='light'] {
+  @include light-theme;
+}
+
+:root[data-theme='dark'] {
+  @include dark-theme;
+}
